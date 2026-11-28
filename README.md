@@ -29,9 +29,12 @@ python3 main.py            # writes entry.png to $MAKEFUN_OUTPUT_DIR
 MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
 ```
 
-`main.py` renders a deterministic 1024×1024 PNG with PIL only (system fonts:
-DejaVu Serif/Sans for type, Noto Music for the treble clef). No network, no
-timestamps. Output: `entry.png`, ≤ 1 MiB, 1024×1024.
+`main.py` renders a deterministic 1024×1024 PNG with the Python standard
+library only — no Pillow, no system fonts, no network. The grader runs stock
+`python:3.13-slim`, which ships neither, so the image is drawn into an RGB
+buffer by hand (2x supersampled, box-downsampled), the PNG is encoded with
+`zlib`/`struct`, and all lettering uses a small single-stroke vector font
+defined in the source. No timestamps. Output: `entry.png`, ≤ 1 MiB, 1024×1024.
 
 ## License
 
